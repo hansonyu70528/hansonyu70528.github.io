@@ -1,0 +1,58 @@
+---
+title: "Tight exponent for finite field Nikodym"
+description: ""
+date: 2026-10-30
+categories: []
+draft: true
+---
+
+{{< include /_macros.qmd >}}
+
+## Some backgrounds
+
+A *(weak) Nikodym set* in $\RR^2$ is the subset $N$ of $[0,1]^2\in \RR^2$ with the following property: for any $x\in [0,1]^2\backslash N$, there is a straightline $\ell_x$ through $x$ so that $(\ell_x\cap [0,1]^2)\backslash \{x\}\subseteq N$.
+In words, there is a *punctured* line inside $N$ through any point not $N$. Intuitively, $N$ would have to be somewhat large. However, [Nikodym](https://doi.org/10.4064/fm-10-1-116-168) in 1927 showed that contrary to the intuition, there is in fact a Nikodym set of Lebesgue measure zero.
+
+A related notion is a *Kakeya set*, which is a set containing a unit segment in every direction.
+Again, contrary to the naïve guess, there is actually a Kakeya set in $\RR^2$ (and thus in all higher dimensions) of Lebesgue measure zero by [Besicovitch](https://doi.org/10.1007/BF01171101).
+However, it turns out that any Kakeya set in $\RR^2$ has to be $2$-dimension in some rigorous sense, and whether Kakeya set in $\RR^d$ must be $d$-dimensional is the famous *Kakeya conjecture* that is central to harmonic analysis.
+
+There have been many recent breakthroughs on the Kakeya conjecture, but this is not the focus of this post.
+I want to shift the focus to the finite field analogue proposed by Wolff, who suggested the problem of determining the minimum size of Kakeya set in $\FF_q^d$.
+Here, a Kakeya set in $\FF_q^d$ is a set containing lines in every direction.
+Wolff noticed that previous lower bounds on the dimensions of Kakeya sets in $\RR^d$ worked over $\FF_q$ as well.
+The hope was to understand the finite field Kakeya problem and hope that some of the proof techniques would transfer to the real setting.
+
+The finite field Kakeya problem turned out to be challenging, and it took nearly a decade until [Zeev Dvir](https://doi.org/10.1090/S0894-0347-08-00607-3) showed a lower bound of $\Omega_d(q^d)$ using polynomial methods.
+In fact, the early proof uses a connection to Nikodym sets.
+There are two common definitions for Nikodym sets in the finite field setting: a set $N\subseteq \FF_q^d$ is a *Nikodym set* if there is a punctured line $\ell_x\backslash \{x\}$ in $N$ for every $x\in \FF_q^d$, and it is a *weak Nikodym set* if the condition only holds for every $x\in \FF_q^d\backslash N$.
+Zeev's earlier proof showed that if $K\subseteq \FF_q^d$ is a Kakeya set, then $\FF_q K$ is a Nikodym set; separately, it showed that any weak Nikodym set has size $\Omega_d(q^d)$ using polynomial methods.
+
+This work led to development of polynomial methods in incidence geometry, and we now understand the finite field Kakeya problem fairly well thanks to [a work of Boris Bukh and Ting-Wei Chao](https://doi.org/10.19086/da.30707).
+In particular, we now know that the minimum size of a Kakeya set in $\FF_q^d$ is $(\frac{1}{2^{d-1}}+o(1))q^d$ (for fixed $d$ and growing $q$).
+The behavior of the finite field Nikodym problem turned out to be slightly different---all known constructions for weak Nikodym sets are of size $(1-o(1))q^d$.
+It was a well-known conjecture in the field that any (weak) Nikodym set in $\FF_q^d$ must have size at least $(1-o(1))q^d$, and this was previously only known when $d=2$, and when $d$ and the characteristic of $\FF_q$ are fixed (by [Guo, Kopparty and Sudan](https://dl.acm.org/doi/10.1145/2422436.2422494)).
+
+## ChatGPT in the playfield
+
+This past summer, when the combinatorics community was reevaluating the shock AI would bring after the disproof of the unit distance conjecture and the drop of ten other results, Ting-Wei was trying to see if ChatGPT was able to solve anything from our very long list of problems.
+With many prompts, Ting-Wei managed to have ChatGPT 5.6 output a proof that any weak Nikodym set in $\FF_q^3$ has size at least $q^3-O(q^{3-1/5})$.
+This was already new, and we both jumped straight into reading the proof.
+
+It is a common knowledge by now, but at that time I did not know how painful it would be to read through a proof.
+Thankfully the proof idea was simple enough for me to understand it fairly quickly.
+I noticed that a step was lossy and tightening it up would give $q^3-O(q^{3-1/4})$, which was supported by ChatGPT 5.6 after feeding the idea to it.
+It also generalized the bound to $q^d-O(q^{d-2^{1-d}})$ for general $d$.
+
+At that time we firmly believed that the answer should be $q^3-O(q^{3-1/3})$ because of [our earlier conjecture](https://arxiv.org/abs/2601.20851), so we kept brainstorming ways to improve it further.
+Nothing really worked.
+
+Fast forward to the day when Astra came around, Zach Hunter messaged me and told me that Astra one-shot the entire problem, and the true answer was actually $q^d-O(q^{d-2^{1-d}})$.
+I was really surprised, and replied that ChatGPT 5.6 actually got a matching lower bound.
+Zach then told me that he, Cosmin Pohoata and Shengtong Zhang actually got the upper bound with help from ChatGPT 5.6. 
+We decided to join force and [make the result available on Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-09-06-000002&version=1) (credits to Shengtong for formalizing and registering it to Palomar).
+We are also working on a nice writeup of this result, and I will attach that to this post when it is available.
+
+I think it is an interesting case where human inputs were necessary for the earlier versions of ChatGPT but then became unnecessary later...
+
+## The main result

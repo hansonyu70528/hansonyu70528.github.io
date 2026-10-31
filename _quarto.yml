@@ -4,6 +4,7 @@ project:
 
 website:
   title: "Hung-Hsun Hans Yu"
+  draft-mode: unlinked
   description: "Mathematical exposition by Hung-Hsun Hans Yu."
   # Replace YOUR-USERNAME with your GitHub username (or your own domain later).
   # The RSS feed and link previews use this address.
