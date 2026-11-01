@@ -1,0 +1,27 @@
+---
+title: "Subscribe"
+toc: false
+---
+
+## By email
+
+Get a short email whenever a new post goes up. You can unsubscribe at any time.
+
+```{=html}
+<form action="https://buttondown.com/api/emails/embed-subscribe/hansonyu70528"
+      method="post" target="_blank" class="d-flex flex-wrap gap-2 my-3">
+  <input type="email" name="email" class="form-control" style="max-width: 20rem"
+         placeholder="you@example.com" aria-label="Email address" required>
+  <input type="hidden" name="embed" value="1">
+  <button type="submit" class="btn btn-primary">Subscribe</button>
+</form>
+```
+
+## By RSS
+
+Paste this address into any feed reader, such as Feedly, Inoreader,
+NetNewsWire, or Thunderbird:
+
+```
+https://hansonyu70528.github.io/index.xml
+```

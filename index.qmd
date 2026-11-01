@@ -8,7 +8,8 @@ listing:
   fields: [date, title, description, categories]
   categories: true
   date-format: "MMMM D, YYYY"
-  feed: true
+  feed:
+    type: partial
 toc: false
 title-block-banner: false
 ---

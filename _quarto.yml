@@ -15,8 +15,8 @@ website:
       - text: "About"
         href: "https://sites.google.com/view/hunghsun-hans-yu/home"
       - icon: rss
-        href: index.xml
-        aria-label: "RSS feed"
+        text: "Subscribe"
+        href: subscribe.qmd
   page-footer:
     left: "© Hung-Hsun Hans Yu"
 

@@ -22,3 +22,5 @@ doesn't stop the PDF from building; your definition still wins inside math.
 \providecommand{\ceil}[1]{\left\lceil#1\right\rceil}
 \providecommand{\cP}{\mathcal{P}}
 \providecommand{\cL}{\mathcal{L}}
+\providecommand{\cO}{\mathcal{O}}
+\providecommand{\tr}{\textup{tr}}
