@@ -2,7 +2,7 @@
 title: "The Szemerédi–Trotter theorem over finite fields"
 description: "Expository notes on recent proofs and a strengthening."
 date: 2026-10-28
-categories: [incidence geometry]
+categories: [incidence geometry, paper announcement]
 ---
 
 {{< include /_macros.qmd >}}
