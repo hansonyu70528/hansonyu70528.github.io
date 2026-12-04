@@ -1,0 +1,22 @@
+---
+title: "Characterizing hypergraphs with polynomial off-diagonal Ramsey numbers--Part I"
+description: ""
+date: 2026-12-04
+categories: [Ramsey theory, expository post]
+draft: true
+---
+
+{{< include /_macros.qmd >}}
+
+For any $r$-uniform hypergraph ($r$-graph for short) $H$, its *off-diagonal Ramsey number* takes a positive integer $n$ as the input and outputs the minimum $N$ so that any red-blue coloring of the complete $r$-graph $K_N^{(r)}$ on $N$ vertices either contains a red copy of $H$, or a blue copy of $K_n^{(r)}$.
+An equivalent definition, which will be more convenient, is the minimum $N$ so that any $H$-free $r$-graph $G$ satisfies $\alpha(G)\geq n$, where $\alpha(G)$ is the independence number of $G$.
+We are usually interested in how fast $N$ grows as the function of $n$.
+
+When $r=2$ (i.e. for graphs), one can show that $N$ always grows polynomially in $n$, and the question is often to decide the precise polynomial growth. This turns out to be challenging even for cliques, which motivates a series of influtential work with interesting ideas. See [here](https://arxiv.org/abs/2605.28793) for a recent breakthrough in that direction.
+
+For $r\geq 3$, the off-diagonal Ramsey number can grow much faster. In fact, by a standard stepping-up argument, when $H$ is a clique with size at least $r+1$, its off-diagonal Ramsey number grows like a tower function $t_{r-1}(\textup{poly}(n))$ where $t_1(x) = x$ and $t_{i+1}(x)=2^{t_i(x)}$. (We know this for size at least $r+2$ [for a while](https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/blms.12133), and the case $r+1$ is a [recent breakthrough earlier this year](https://arxiv.org/abs/2605.04105).)
+On the other hand, the off-diagonal Ramsey number of a single edge is clearly $N=n$, which exihibits a drastically different behavior.
+As a way to understand the off-diagonal Ramsey numbers, one natural question to ask is: when does the off-diagonal Ramsey number of an $r$-graph grow polynomially?
+
+
+
