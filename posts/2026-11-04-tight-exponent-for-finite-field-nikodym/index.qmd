@@ -56,7 +56,9 @@ Fast forward to the day when Astra came around, Zach Hunter messaged me and told
 I was really surprised, and replied that ChatGPT 5.6 actually got a matching lower bound.
 Zach then told me that he, Cosmin Pohoata and Shengtong Zhang actually got the upper bound with help from ChatGPT 5.6. 
 We decided to join forces and [make the result available on Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-09-06-000002&version=1) (credit to Shengtong for formalizing and registering it to Palomar).
-We are also working on a nice writeup of this result, and I will attach that to this post when it is available.
+We are also working on a nice writeup of this result, and I will attach that to this post when it is available. 
+
+(Edit (2026.12.04): Here is our [writeup](https://arxiv.org/abs/2612.02415) on arXiv.)
 
 I think it is an interesting case where human inputs were necessary for the earlier versions of ChatGPT but then became unnecessary later...
 
