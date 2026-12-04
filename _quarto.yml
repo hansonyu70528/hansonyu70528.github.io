@@ -12,7 +12,7 @@ website:
   open-graph: true
   navbar:
     right:
-      - text: "About"
+      - text: "Personal Website"
         href: "https://sites.google.com/view/hunghsun-hans-yu/home"
       - icon: rss
         text: "Subscribe"
