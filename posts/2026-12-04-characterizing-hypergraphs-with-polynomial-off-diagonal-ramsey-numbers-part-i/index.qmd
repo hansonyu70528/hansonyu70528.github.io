@@ -8,6 +8,8 @@ draft: true
 
 {{< include /_macros.qmd >}}
 
+## Introduction
+
 For any $r$-uniform hypergraph ($r$-graph for short) $H$, its *off-diagonal Ramsey number* takes a positive integer $n$ as the input and outputs the minimum $N$ so that any red-blue coloring of the complete $r$-graph $K_N^{(r)}$ on $N$ vertices either contains a red copy of $H$, or a blue copy of $K_n^{(r)}$.
 An equivalent definition, which will be more convenient, is the minimum $N$ so that any $H$-free $r$-graph $G$ satisfies $\alpha(G)\geq n$, where $\alpha(G)$ is the independence number of $G$.
 We are usually interested in how fast $N$ grows as the function of $n$.
@@ -18,5 +20,20 @@ For $r\geq 3$, the off-diagonal Ramsey number can grow much faster. In fact, by 
 On the other hand, the off-diagonal Ramsey number of a single edge is clearly $N=n$, which exihibits a drastically different behavior.
 As a way to understand the off-diagonal Ramsey numbers, one natural question to ask is: when does the off-diagonal Ramsey number of an $r$-graph grow polynomially?
 
+### Iterated $r$-partite $r$-graphs
 
+A classical result of Erdős and Hajnal provides a class of hypergraphs whose off-diagonal Ramsey numbers grow polynomially. In particular, they showed that any $r$-graph that is *iterated $r$-partite* has its off-diagonal Ramsey numbers growing polynomially. 
+
+As iterated $r$-partite $r$-graphs are going to be the focus, we spend some time on different equivalent definitions of it.
+For any $r$-graph $G$, its *iterated blowups* are the $r$-graphs obtained via the following iterative procedure.
+Start with $G_1=G$, and suppose that $G_i$ is constructed for some $i\in \NN$.
+Then $G_{i+1}$ is obtained by blowing up each vertex $\abs{V(G)}$ times, and adding a copy of $G$ within those $\abs{V(G)}$ vertices. 
+An $r$-graph is *iterated $r$-partite* if it is a subgraph of an iterated blowup of a single edge.
+
+An iterated blowup of a single edge also has a particular simple description.
+Its vertex set can be identified with the set of strings $[r]^\ell$ of length $\ell$ for some $\ell\in \NN$, and an $r$-tuple $(s^{(1)},\ldots, s^{(r)})$ spans an edge if and only if at the first $i\in [\ell]$ where $s^{(1)}_i,\ldots, s^{(r)}_i$ are not all the same, they are all distinct.
+Using this, an $r$-graph $H$ is iterated $r$-partite if and only if there exists $\ell\in\NN$ and a map $\varphi:V(H)\to [r]^{\ell}$ so that for any $(v_1,\ldots, v_r)$ spanning an edge in $H$, we have $\varphi(v_1),\ldots, \varphi(v_r)$ are all distinct at the first position they differ.
+
+Using any of the two definition above, it is easy to see that any graph is iterated bipartite.
+Therefore Erdős and Hajnal's result justifies the earlier claim that every graph has off-diagonal Ramsey numbers growing polynomially.
 
