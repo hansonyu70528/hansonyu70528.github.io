@@ -4,6 +4,11 @@ description: ""
 date: 2026-12-04
 categories: [Ramsey theory, expository post]
 draft: true
+format:
+  html:
+    default-image-extension: svg
+  pdf:
+    default-image-extension: pdf
 ---
 
 {{< include /_macros.qmd >}}
@@ -34,6 +39,42 @@ An iterated blowup of a single edge also has a particular simple description.
 Its vertex set can be identified with the set of strings $[r]^\ell$ of length $\ell$ for some $\ell\in \NN$, and an $r$-tuple $(s^{(1)},\ldots, s^{(r)})$ spans an edge if and only if at the first $i\in [\ell]$ where $s^{(1)}_i,\ldots, s^{(r)}_i$ are not all the same, they are all distinct.
 Using this, an $r$-graph $H$ is iterated $r$-partite if and only if there exists $\ell\in\NN$ and a map $\varphi:V(H)\to [r]^{\ell}$ so that for any $(v_1,\ldots, v_r)$ spanning an edge in $H$, we have $\varphi(v_1),\ldots, \varphi(v_r)$ are all distinct at the first position they differ.
 
-Using any of the two definition above, it is easy to see that any graph is iterated bipartite.
+![The first three iterated blowups of a single $2$-edge. The iterated blowups are complete.](blowup-graph){#fig-blowup  style="width: 100%"}
+
+Using any of the two definition above, it is easy to see that any graph is iterated bipartite (see @fig-blowup).
 Therefore Erdős and Hajnal's result justifies the earlier claim that every graph has off-diagonal Ramsey numbers growing polynomially.
 
+For completeness, we give a quick proof of Erdős and Hajnal's result.
+
+:::{.callout-tip collapse="true"}
+## Proof of Erdős--Hajnal (click to expand)
+We will show that for every $k\in \NN$, there is a constant $C_k$ so that for any iterated $r$-partite $r$-graph $H$ with $k$ vertices, the following holds: any $r$-graph $G$ with at least $n^{C_k}$ vertices either contains a copy of $H$ or satisfies $\alpha(G)\geq n$.
+The base case cases $k\leq r$ are easy and we will assume that $k>r$.
+
+For the inductive step, assume that the statement holds for all smaller $k$'s.
+Since $H$ is iterated $r$-partite, there is a partition $V_1,\ldots, V_r$ of $V$ with nonempty sets so that $H[V_i]$ is iterated $r$-partite for all $i\in [r]$, and each $r$-edge either meets each part exactly once or is contained in one of the $r$ parts (this can be read off from the string definition).
+Without loss of generality, suppose that $V_r$ is the largest part. 
+Then $\abs{V_r}>1$.
+Let $H' = H/V_r$ be the $r$-graph where we shirnk $V_r$ into a single vertex $v_r$ and discard all edges within $V_r$.
+Then $\abs{V(H')} = k_1<k$ and $\abs{V_r} = k_2<k$, and the inductive hypothesis applies.
+
+Now suppose that $G$ is an $r$-graph with at least $n^C$ vertices for some large $C$ to be determined, and suppose that $\alpha(G)<n$.
+Our goal is to find $H$ in $G$.
+By our inductive hypothesis, we can find a copy of $H'$ in every $n^{C_{k_1}}$-subset of $V(G)$.
+We can thus lower bound the number of copies of $H'$ in $G$ by
+$$\frac{\binom{n^C}{n^{C_{k_1}}}}{\binom{n^C-k_1}{n^{C_{k-1}-k_1}}}\geq n^{k_1(C-C_{k_1})}.$$
+This step is usually called *supersaturation*: if a certain size guarantees the existence of some small structure, then enlarging the size polynomially guarantees many such structures.
+
+Now by pigeonhole principle, there must be a choice of map $\varphi:V(H')\backslash \{v_r\}\to V(G)$ so that there are $n^{C-k_1C_{k_1}}$ choices for $\varphi(v_r)$ to extend this map to a full embedding of $H'$ in $G$.
+Fix this choice $\varphi$ and let $S$ be the set of candidates for $\varphi(v_r)$.
+As long as $C-k_1C_{k_1}\geq C_{k_2}$, by the inductive hypothesis, there must be $H[V_r]$ in $G[S]$.
+Together with $\varphi(V(H')\backslash \{v_r\})$, they form a supergraph of $H$, as desired.
+Therefore we just need to pick $C$ sufficiently large so that $C\geq k_1C_{k_1}+C_{k_2}$ for every possible $(k_1,k_2)$.
+:::
+
+### The converse
+
+What about the converse? Is it true that if an $r$-graph has polynomially growing off-diagonal Ramsey numbers, then it must be iterated $r$-partite?
+This natural question seems to have been overlooked for many years, and the first time the conjecture was explicitly posed was in [this paper](https://www.ams.org/journals/proc/2025-153-11/S0002-9939-2025-17321-X/viewer/) of mine and many others.
+In that paper, we made a partial progress toward the conjecture by showing that it holds for $3$-graphs with at most two tight components.
+The key construction is a $3$-graph $G$ with superpolynomially many vertices in $n$ so that $\alpha(G)<n$, and the union of any two tight components of $G$ is iterated tripartite.
