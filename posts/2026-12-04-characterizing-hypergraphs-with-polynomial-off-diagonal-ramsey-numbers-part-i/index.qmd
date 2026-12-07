@@ -78,3 +78,53 @@ What about the converse? Is it true that if an $r$-graph has polynomially growin
 This natural question seems to have been overlooked for many years, and the first time the conjecture was explicitly posed was in [this paper](https://www.ams.org/journals/proc/2025-153-11/S0002-9939-2025-17321-X/viewer/) of mine and many others.
 In that paper, we made a partial progress toward the conjecture by showing that it holds for $3$-graphs with at most two tight components.
 The key construction is a $3$-graph $G$ with superpolynomially many vertices in $n$ so that $\alpha(G)<n$, and the union of any two tight components of $G$ is iterated tripartite.
+
+A naïve attempt to prove the converse is to come up with an $r$-graph that is iterated $r$-partite with small independence number. However, when $r\geq 3$, it is clear that $\alpha(G)\geq \abs{V(G)}^{\log_r(r-1)}$.
+To see this, suppose that $\varphi:V(G)\to [r]^{\ell}$ certifies that $G$ is iterated $r$-partite, then we may take $S_1,\ldots, S_{\ell}$ of size $r-1$ that maximizes $\varphi^{-1}(S_1\times S_{\ell})$. 
+The preimage is going to be independent and of size at least $\abs{V(G)}^{\log_r(r-1)}$.
+Therefore we cannot hope to prove the converse "at once".
+It was already an idea we had that maybe we should come up with $r$-graphs $G$ that "locally" look iterated $r$-partite, yet globally it is really far from being iterated $r$-partite and has really small independence number.
+However, we couldn't make it work, and we didn't even know how to show the off-diagonal Ramsey number grows faster than any polynomials for the Fano plane (the $3$-graph with $7$ vertices corresponding to points $\PP_{\FF_2}^2$ and $7$ edges corresponding to the lines).
+
+Recently, [Lior Gishboliner, Sepehr Hajebi and Xiangyu Li](https://arxiv.org/abs/2610.32644) resolved the case for $r=3$.
+[Hajebi](https://arxiv.org/abs/2612.06264) resolved the case for general $r$ shortly after.
+The main purpose of this post is to mention some new ideas in the $r=3$ proof.
+
+:::{#thm-main}
+## Gishboliner--Hajebi--Li
+For any $h,n\in \NN$, there exists a $3$-graph $G$ with $n^{\Omega_h((\log n)^{\frac{1}{6h}})}$ vertices so that any of its subgraph with $h$ edges is iterated tripartite, and $\alpha(G)<n$.
+In particular, any $3$-graph that is not iterated tripartite has off-diagonal Ramsey numbers growing superpolynomially.
+:::
+
+## Key construction
+
+The key ingredient is a way to, starting from any gadget $G$, construct a hypergraph whose small subgraphs are (homomorphic to) subgraphs of $G$.
+This is achieved by "tensoring" $G$ in a clever way.
+
+:::{#def-hypergraph-power}
+Let $G$ be an $r$-graph and $\Gamma$ be any (not necessarily uniform) hypergraph.
+The $r$-graph $G^{\Gamma}$ has vertex set $V(G)^{V(\Gamma)}$ and edge set
+$$\bigcup_{S\in E(\Gamma)}\{\{x^{(1)},\ldots, x^{(r)}\}:\{x^{(1)}_v,\ldots, x^{(r)}_v\}\in E(G)\quad\forall v\in S\subseteq V(\Gamma)\}.$$
+:::
+
+When $\Gamma$ just has the full $V(\Gamma)$ as its only edge, $G^\Gamma$ is the usual tensor power of $G$.
+Therefore a way to think about $G^\Gamma$ in general is to think of it as gluing tensor powers of $G$ in a careful way.
+The reason we consider the hypergraph power is to prove the following lemma.
+We say that a hypergraph is *$h$-intersecting* if the intersection of any $h$ edges is nonempty.
+
+:::{#lem-hypergraph-power}
+Let $G$ be any $r$-graph and let $\Gamma$ be any $h$-intersecting hypergraph.
+Then any subgraph $H$ of $G^{\Gamma}$ with $h$ edges is homomorphic to $G$: there exists $\varphi:V(H)\to V(G)$ that sends edges to edges.
+:::
+
+:::{.callout-tip collapse="true"}
+## Proof (click to expand)
+For any edge $e=\{x^{(1)},\ldots, x^{(r)}\}\in E(H)$, let $S_e\in E(\Gamma)$ be such that $\{x^{(1)}_v,\ldots, x^{(r)}_v\}$ is an edge in $G$ for each $v\in S_e$.
+Then $\bigcap_{e\in E(H)} S_e$ is nonempty, and so we may pick a vertex $v$ in the intersection.
+The map $\varphi:V(H)\to V(G)$ sending $x$ to $x_v$ is the desired homomorphism.
+:::
+
+Recall that our goal is to find a $3$-graph with a small independence number (relative to its size), and any subgraph with $h$ edges should be iterated tripartite.
+Given @lem-hypergraph-power, the most natural approach is to take the $\ell$-th iterated blowup $B_{\ell}$ of a single $3$-edge and take $B_{\ell}^{\Gamma}$ for some appropriate $h$-intersecting hypergraph $\Gamma$.
+As argued already, $B_{\ell}$ itself cannot have a small independence number.
+However, it turns out that the large independent sets are pretty structured, and by passing to $B_{\ell}^{\Gamma}$ and then randomly subsampling, all the large independent sets will be destroyed.
