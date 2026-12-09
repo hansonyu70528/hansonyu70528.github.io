@@ -92,7 +92,8 @@ The main purpose of this post is to mention some new ideas in the $r=3$ proof.
 
 :::{#thm-main}
 ## Gishboliner--Hajebi--Li
-For any $h,n\in \NN$, there exists a $3$-graph $G$ with $n^{\Omega_h((\log n)^{\frac{1}{6h}})}$ vertices so that any of its subgraph with $h$ edges is iterated tripartite, and $\alpha(G)<n$.
+For some constant $C$, the following is true.
+For any $h,n\in \NN$, there exists a $3$-graph $G$ with $n^{(\log n)^{\frac{1}{Ch}}}$ vertices so that any of its subgraph with $h$ edges is iterated tripartite, and $\alpha(G)<n$.
 In particular, any $3$-graph that is not iterated tripartite has off-diagonal Ramsey numbers growing superpolynomially.
 :::
 
@@ -107,7 +108,7 @@ The $r$-graph $G^{\Gamma}$ has vertex set $V(G)^{V(\Gamma)}$ and edge set
 $$\bigcup_{S\in E(\Gamma)}\{\{x^{(1)},\ldots, x^{(r)}\}:\{x^{(1)}_v,\ldots, x^{(r)}_v\}\in E(G)\quad\forall v\in S\subseteq V(\Gamma)\}.$$
 :::
 
-When $\Gamma$ just has the full $V(\Gamma)$ as its only edge, $G^\Gamma$ is the usual tensor power of $G$.
+When $\Gamma$ just has the full $V(\Gamma)$ as its only edge, $G^\Gamma$ is the usual tensor power $G^{\abs{V(\Gamma)}}$ of $G$.
 Therefore a way to think about $G^\Gamma$ in general is to think of it as gluing tensor powers of $G$ in a careful way.
 The reason we consider the hypergraph power is to prove the following lemma.
 We say that a hypergraph is *$h$-intersecting* if the intersection of any $h$ edges is nonempty.
@@ -128,3 +129,127 @@ Recall that our goal is to find a $3$-graph with a small independence number (re
 Given @lem-hypergraph-power, the most natural approach is to take the $\ell$-th iterated blowup $B_{\ell}$ of a single $3$-edge and take $B_{\ell}^{\Gamma}$ for some appropriate $h$-intersecting hypergraph $\Gamma$.
 As argued already, $B_{\ell}$ itself cannot have a small independence number.
 However, it turns out that the large independent sets are pretty structured, and by passing to $B_{\ell}^{\Gamma}$ and then randomly subsampling, all the large independent sets will be destroyed.
+
+The proof can be split into three lemmas.
+For our convenience, for any hypergraph $G$ and any positive integer $n$, let $p_n(G)$ be the probability that i.i.d. uniform vertices $v_1,\ldots, v_n\in V(G)$ span at least an edge.
+
+:::{#lem-few-independent-set}
+  There is some constant $C>0$ so that the following holds.
+  Suppose that $n,s\in \NN$ are such that $\log \log n\geq C\log s$.
+  Then there exists $\ell\in \NN$ so that $p_n(B_{\ell}^s)< n^{-n/C}$.
+:::
+
+:::{#lem-Shearer}
+  Let $G$ be any $r$-graph and $\Gamma$ be any (not necessarily uniform) $d$-regular hypergraph.
+  Then
+  $$p_n(G^{\Gamma})\leq \left(\prod_{e\in E(\Gamma)}p_n(G^{\abs{e}})\right)^{1/d}.$$
+:::
+
+:::{#lem-subsampling}
+  Let $n,N\in \NN$ be positive integers.
+  If $G$ is an $r$-graph with $p_n(G)\leq (10N)^{-n}$ and $\abs{V(G)}\geq 10N$, then there exists a subset $S$ of $V(G)$ of size $N$ with $\alpha(G[S])\geq n$.
+:::
+
+These lemmas can be put together easily to prove @thm-main.
+
+:::{.callout-tip collapse="true"}
+## Proof of @thm-main
+It suffices to prove the statement with large $n$.
+Let $k$ be the largest positive integer with 
+$$\log \log n \geq C\log \binom{k-1}{h-1},$$
+where $C$ is the constant as in @lem-few-independent-set.
+Then $\binom{k-1}{h-1} \asymp (\log n)^{1/C}$, and so $k\asymp (\log n)^{\frac{1}{C(h-1)}}$.
+Now take $\Gamma$ with $V(\Gamma) = \binom{[k]}{h}$ and the edges are $e_i= \{S\in \binom{[k]}{h}: i\in S\}$ for $i=1,\ldots, k$.
+Then $\Gamma$ is $h$-intersecting: for any $h$ edges $e_{i_1},\ldots, e_{i_h}$, they intersect at the vertex $\{i_1,\ldots, i_h\}$.
+Furthermore, it is $h$-regular.
+
+Now take $\ell$ as in @lem-few-independent-set with $s=\binom{k-1}{h-1}$. 
+Let's consider the hypergraph power $B_{\ell}^{\Gamma}$.
+By combining @lem-few-independent-set and @lem-Shearer, we have
+$$p_n(G^{\Gamma})\leq \left(n^{-n/C}\right)^{k/h} = n^{-\frac{kn}{Ch}}.$$
+Take $N = \frac{1}{10}n^{\frac{k}{Ch}}$ and apply @lem-subsampling to get an induced subgraph of size $N$ with independence number at least $n$.
+Note that $N$ is of the desired size (with constants slightly worse than $C$), and so it suffices to show that any subgraph of $B_{\ell}^{\Gamma}$ with $h$ edges is iterated tripartite.
+By @lem-hypergraph-power, any such subgraph is homomorphic to a subgraph of $B_{\ell}$, which is iterated tripartite by definition. 
+:::
+
+## Quick proofs of @lem-Shearer and @lem-subsampling
+@lem-Shearer and @lem-subsampling are pretty standard.
+@lem-Shearer follows immediately from [Finner's inequality](https://projecteuclid.org/journals/annals-of-probability/volume-20/issue-4/A-Generalization-of-Holders-Inequality-and-Some-Probability-Inequalities/10.1214/aop/1176989534.full) (which can also be derived from Shearer's inequality).
+
+:::{#lem-Finner}
+## Finner's inequality
+Let $\Gamma$ be a $d$-regular hypergraph.
+For each $v\in V(\Gamma)$, let $(\Omega_v, \mu_v)$ be a probability space.
+Let $(\Omega,\mu)$ be the product space equipped with the product measure of all the spaces.
+For any $e\in E(\Gamma)$, let $f_e$ be a measurable function on the product space $\Omega_e=\prod_{v\in e}\Omega_v$ with the product measure $\mu_e=\bigotimes_{v\in e}\mu_v$.
+For any $x\in \Omega$, let $x_e$ be the projection of $x$ to $\Omega_e$.
+Then
+$$\int_{\Omega}\left(\prod_{e\in E(\Gamma)}f_e(x_e)\right)d\mu(x) \leq \prod_{e\in E(\Gamma)}\left(\int_{\Omega_e}f_e(x)^d\, d\mu_e(x)\right)^{1/d}.$$
+:::
+
+:::{.callout-tip collapse="true"}
+## Proof of @lem-Shearer (click to expand)
+For each $v\in V(\Gamma)$, let $\Omega_v = V(G)^n$ and $\mu_v$ be the uniform measure on $V(G)$.
+Define $\Omega$ and $\Omega_e$ as in Finner's inequality.
+Let $u\in \Omega$ be sampled via the uniform measure $\mu$.
+For each $i\in[n]$, let $x^{(i)}\in V(G)^{V(\Gamma)}\cong V(G^{\Gamma})$ be such that 
+$$x^{(i)}_{v} = u_{v,i}.$$
+Then the law of $x^{(1)},\ldots, x^{(n)}$ is the same as $n$ i.i.d. uniform vertices chosen from $V(G^{\Gamma})$.
+
+Now for every $e\in E(\Gamma)$ and $u_e\in \Omega_e$, we may also define $x^{(1)}_e,\ldots, x^{(n)}_e\in V(G)^{e}$ similarly.
+We set $f_e(u_e)=1$ if $x^{(1)}_e,\ldots, x^{(n)}_e$ span an edge in $G^e \cong G^{\abs{e}}$, and $0$ otherwise.
+Then by the definition of $G^{\Gamma}$, we have that
+$$\prod_{e\in E(\Gamma)}f_e(u_e)$$
+is the indicator function of whether $x^{(1)},\ldots, x^{(n)}$ span an edge in $G^{\Gamma}$ or not.
+Therefore by Finner's inequality,
+$$
+\begin{aligned}
+p_n(G^{\Gamma})=\, &\int_{\Omega}\left(\prod_{e\in E(\Gamma)}f_e(u_e)\right)d\mu(u) \\
+\leq\,& \prod_{e\in E(\Gamma)}\left(\int_{\Omega_e}f_e(u)^d\, d\mu_e(u)\right)^{1/d}\\
+=\,& \prod_{e\in E(\Gamma)}\left(\int_{\Omega_e}f_e(u)\, d\mu_e(u)\right)^{1/d}\\ 
+= \,&\left(\prod_{e\in E(\Gamma)}p_n(G^{\abs{e}})\right)^{1/d},
+\end{aligned}
+$$
+where we used that $f_e(u)^d = f_e(u)$.
+:::
+
+@lem-subsampling follows immediately by taking a random induced subgraph.
+
+
+:::{.callout-tip collapse="true"}
+## Proof of @lem-subsampling (click to expand)
+Let $v_1,\ldots, v_{2N}$ be uniform i.i.d. random vertices sampled from $V(G)$.
+Then the probability that $n$ of them do not span any edges can be easily bounded by the union bound as
+$$\binom{2N}{n}p_n(G)< \frac{1}{n!}\times \frac{1}{5^n}<\frac{1}{2}.$$
+The probability that $v_1,\ldots, v_{2N}$ hits at most $N-1$ distinct vertices can be bounded by
+$$\binom{\abs{V(G)}}{N-1}\left(\frac{N-1}{\abs{V(G)}}\right)^{2N}\leq \left(\frac{e\abs{V(G)}}{N-1}\right)^{N-1}\left(\frac{N-1}{\abs{V(G)}}\right)^{2N}\leq \left(\frac{e}{10}\right)^N<\frac{1}{2}.$$
+Therefore the probability that both do not occur is positive.
+In this case, we may simply take $S = \{v_1,\ldots, v_{2N}\}$, as desired.
+:::
+
+## Proof of @lem-few-independent-set
+
+The proof of @lem-few-independent-set is more involved and is the main reason why the argument in Gishboliner--Hajebi--Li only works for $r=3$.
+For $r=3$, we may treat the vertices of $B_{\ell}$ as strings of lengths $\ell$ formed by elements in $\FF_3$.
+Three vertices $v_1,v_2,v_3$ form an edge if there is some $i\in [\ell]$ with $v_1(j)=v_2(j)=v_3(j)$ for all $j<i$ and $v_1(i),v_2(i),v_3(i)$ are all distinct.
+This is thus related to the capset problem, and we have more tools for $r=3$ as in this case, $x,y,z\in \FF_3$ are all the same or all distinct precisely when $x+y+z=0$.
+
+We will use, as a blackbox, the following supersaturation result for capsets.
+
+:::{#lem-cap-set}
+## [Fox--Lovász](https://www.sciencedirect.com/science/article/pii/S0001870817302712), Theorem 3 
+There exists some constant $C>0$ so that the following is true.
+For any $k\in \NN$ and any $X\subseteq \FF_3^k$ with $\abs{X} = \alpha \cdot 3^k$, then $X^3$ contains at least $\alpha^C\cdot 3^{2k}$ triplets $(x,y,z)$ with $x+y+z=0$.
+:::
+
+This will allow us to show that independent sets of $B_\ell^s$ are structured: in particular, we will be able to cover all independent sets with relatively few sets of relatively small size.
+In other words, we will run a container argument to show that $p_n(B_{\ell}^s)$ is small.
+
+We begin by showing that each moderately dense set of $B^s_{\ell}$ sees a large complete tripartite $3$-graph, forcing all the independent sets within to miss one of the thre big parts.
+This will help us run the container argument later.
+
+:::{#lem-complete-tripartite}
+Let $\alpha$ (some constant tbd).
+If $X\subseteq V(B_{\ell}^s)$ satisfies $\abs{X}\geq \alpha \cdot 3^{st}$, then there exists $X_1,X_2,X_3\subseteq X$ with $\abs{X_1},\abs{X_2},\abs{X_3}$ (tbd) so that they form a complete tripartite $3$-graph in $B_{\ell}^s$.
+As a consequence, any independent set in $X$ must be contained in one of $X\backslash X_1$, $X\backslash X_2$ and $X\backslash X_3$.
+:::
